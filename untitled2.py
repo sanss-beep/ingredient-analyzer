@@ -5,11 +5,11 @@ from google.genai import types
 from PIL import Image
 
 # 1. Website Page Setup
-st.set_page_config(page_title="PureScan AI", page_icon="🔍", layout="centered")
+st.set_page_config(page_title="IngriScan", page_icon="🍰💄", layout="centered")
 
 # 2. Header & Instructions
-st.title("🔍 PureScan: Food & Cosmetic Analyzer")
-st.write("Upload a photo of any food or skincare ingredient list to uncover hidden toxins, allergens, chemical conflicts, and deceptive marketing!")
+st.title(" INGRISCAN: Ingredient Analyzer")
+st.write("Upload a photo of any food or skincare ingredient list to reveal hidden toxins, allergens, and deceptive marketing!")
 
 # 3. API Key Setup (Safe on both Streamlit Cloud and locally)
 st.sidebar.header("⚙️ Project Settings")
@@ -58,7 +58,6 @@ selected_mode = st.sidebar.selectbox(
 if available_models:
     st.sidebar.caption(f"Detected {len(available_models)} live models on your key.")
 
-st.sidebar.info("Class 12 Investigatory Project Prototype")
 
 # 5. Image Upload Button
 uploaded_file = st.file_uploader("📸 Upload or Take a Photo of an Ingredient Label", type=["jpg", "jpeg", "png"])
@@ -68,7 +67,7 @@ if uploaded_file is not None:
     image = Image.open(uploaded_file)
     st.image(image, caption="Uploaded Label", use_container_width=True)
 
-    if st.button("🚀 Analyze Ingredients Now", type="primary", use_container_width=True):
+    if st.button("Analyze Ingredients", type="primary", use_container_width=True):
         if not api_key:
             st.error("Please add your API key in Streamlit Secrets or the sidebar first!")
         else:
