@@ -141,7 +141,7 @@ Suggest 2 realistic, cleaner alternatives suited to this exact product type (eit
                                 model=model_name,
                                 contents=[prompt, api_image],
                                 config=types.GenerateContentConfig(
-                                    temperature=3.0,
+                                    temperature=1.0,
                                     top_p=0.95
                                 )
                             )
